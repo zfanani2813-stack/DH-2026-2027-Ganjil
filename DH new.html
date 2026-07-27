@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Hadir Siswa - Premium</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Kustomisasi scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50/50 text-slate-800 min-h-screen pb-12">
+
+  <!-- TOP BAR (Header & Title) -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-100/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="p-2.5 bg-indigo-600 text-white rounded-2xl shadow-md shadow-indigo-100">
+          <i data-lucide="clipboard-check" class="w-5.5 h-5.5"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900 tracking-tight leading-none">Daftar Hadir Teknik Ketenagalistrikan</h1>
+          <p class="text-[10px] text-indigo-600 font-bold tracking-wider uppercase mt-1">SMKN 2 Gerung</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
+
+    <!-- BAGIAN FORM UTAMA (Tanggal, Kelas, Mapel) -->
+    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Tanggal Manual -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Hari & Tanggal</label>
+          <input type="date" id="inputTanggal" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+        </div>
+        
+        <!-- Pilihan Kelas -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Pilih Kelas</label>
+          <select id="selectKelas" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
+            <!-- Akan diisi otomatis oleh JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Pilihan Mata Pelajaran -->
+      <div>
+        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Mata Pelajaran</label>
+        <select id="selectMapel" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
+          <!-- Akan diisi otomatis oleh JS -->
+        </select>
+      </div>
+    </section>
+
+    <!-- RINGKASAN KEHADIRAN KELAS SAAT INI -->
+    <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 shadow-md shadow-indigo-900/10 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div>
+          <p class="text-[9px] text-indigo-300 font-bold uppercase tracking-wider">Kelas Terpilih</p>
+          <p id="infoKelasAktif" class="text-base font-extrabold tracking-tight">Kelas -</p>
+        </div>
+        <div class="bg-indigo-500/20 px-2.5 py-1 rounded-xl border border-white/10 flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5 text-indigo-300"></i>
+          <span class="text-[11px] font-bold text-indigo-100" id="statTotalSiswa">0 Siswa</span>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+        <div class="bg-emerald-500/10 px-1 py-1.5 rounded-xl border border-emerald-500/20">
+          <div class="font-extrabold text-xs text-emerald-400" id="statHadir">0</div>
+          <div class="text-[8px] text-slate-300 font-semibold mt-0.5">Hadir</div>
+        </div>
+        <div class="bg-red-500/10 px-1 py-1.5 rounded-xl border border-red-500/20">
+          <div class="font-extrabold text-xs text-red-400" id="statAlpa">0</div>
+          <div class="text-[8px] text-slate-300 font-semibold mt-0.5">Alpa</div>
+        </div>
+        <div class="bg-amber-500/10 px-1 py-1.5 rounded-xl border border-amber-500/20">
+          <div class="font-extrabold text-xs text-amber-400" id="statIzin">0</div>
+          <div class="text-[8px] text-slate-300 font-semibold mt-0.5">Izin</div>
+        </div>
+        <div class="bg-orange-500/10 px-1 py-1.5 rounded-xl border border-orange-500/20">
+          <div class="font-extrabold text-xs text-orange-400" id="statSakit">0</div>
+          <div class="text-[8px] text-slate-300 font-semibold mt-0.5">Sakit</div>
+        </div>
+        <div class="bg-sky-500/10 px-1 py-1.5 rounded-xl border border-sky-500/20">
+          <div class="font-extrabold text-xs text-sky-400" id="statTelat">0</div>
+          <div class="text-[8px] text-slate-300 font-semibold mt-0.5">Telat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR SISWA -->
+    <section class="space-y-3.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Daftar Siswa (<span id="jumlahSiswa">0</span>)</h2>
+        <button onclick="setSemuaHadir()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1">
+          <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Set Semua Hadir
+        </button>
+      </div>
+      
+      <!-- Wadah List Siswa -->
+      <div id="daftarSiswaContainer" class="space-y-3.5">
+        <!-- Generasi dinamis via JS -->
+      </div>
+    </section>
+
+    <!-- TOMBOL AKSI UTAMA -->
+    <section class="grid grid-cols-2 gap-4 pt-3">
+      <!-- Simpan ke Sheets -->
+      <button onclick="simpanKeSheets()" id="btnSimpanSheets" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-600/10 hover:shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 text-sm">
+        <i data-lucide="file-spreadsheet" class="w-4.5 h-4.5"></i>
+        <span>Kirim Ke Sheets</span>
+      </button>
+
+      <!-- Kirim WA -->
+      <button onclick="bagikanKeWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-green-600/10 hover:shadow-green-600/20 transition-all flex items-center justify-center gap-2 text-sm">
+        <i data-lucide="share-2" class="w-4.5 h-4.5"></i>
+        <span>Share WA</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- MODAL PRATINJAU FOTO -->
+  <div id="modalFoto" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4 hidden" onclick="tutupModalFoto()">
+    <div class="relative max-w-sm w-full bg-white rounded-3xl p-3.5 overflow-hidden shadow-2xl flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="tutupModalFoto()" class="absolute right-4 top-4 bg-slate-100 hover:bg-slate-200 text-slate-600 p-2.5 rounded-full transition z-10">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-full aspect-square rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 mt-8 mb-4 flex items-center justify-center shadow-inner">
+        <img id="imgPratinjau" src="" alt="Pratinjau Foto" class="w-full h-full object-cover">
+      </div>
+      <div class="text-center pb-3 w-full px-2">
+        <h3 id="namaPratinjau" class="font-extrabold text-base text-slate-900 truncate">-</h3>
+        <p id="nisnPratinjau" class="text-xs text-slate-400 font-bold mt-1 tracking-wider uppercase">-</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toastNotification" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>
+    <span id="toastMessage">Pesan</span>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & DATABASE -->
+  <script>
+    // ==========================================
+    // A. CONFIG KONEKSI SPREADSHEET
+    // ==========================================
+    const CONFIG_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyR1_iaDTUAa8yEb1iwY_5kxI3bvqZ-3DwU6ZRb3_07b4pbhbGqw5dVpsa38ATwZmzx/exec"; 
+    const CONFIG_SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1BsncRgHcDU_IF4pwNQOXmgNQvqMODHgJtINHEM9ETlc/edit?gid=1528441467#gid=1528441467";
+
+
+    // ==========================================
+    // B. DATA MASTER (MATA PELAJARAN DAN SISWA)
+    // ==========================================
+    const LIST_MATA_PELAJARAN = [
+      "PDE",
+      "DLE",
+      "GTL",
+      "DDTET",
+      "IPL",
+      "KIK",
+      "IML",
+      "ITL",
+      "JDTL",
+      "PJTL",
+      "SKRTU",
+      "TPOA",
+      "SITU",
+      "SIR",
+      "SPA",
+      "TPBM",
+      "PAI",
+      "PKN",
+      "B.Indo",
+      "B.Ing",
+      "MTK",
+      "SI",
+      "SBD",
+      "PJOK",
+      "INF",
+      "PIPAS",
+      "KKA",
+      "Mulok",
+    ];
+
+    const LIST_KELAS = [
+      "X TK 1",
+      "X TK 2",
+      "X TESHA",
+      "XI TITL",
+      "XI TJTL",
+      "XI TPTU",
+      "XII TITL",
+      "XII TJTL",
+      "XII TPTU"
+    ];
+
+    const DATABASE_SISWA = [
+      // Data Kelas X TK 1
+      { nisn: "0118887250", nama: "Abdul Saefuddin Al-Wahid", kelas: "X TK 1", foto: "" },
+      { nisn: "0115368740", nama: "Ahmad Fauzan", kelas: "X TK 1", foto: "" },
+      { nisn: "0101512256", nama: "Ahmad Zakaria", kelas: "X TK 1", foto: "" },
+      { nisn: "115644445", nama: "Alvin Rijalul Fiqri", kelas: "X TK 1", foto: "" },
+      { nisn: "3117381783", nama: "Andhika Nurfadilah", kelas: "X TK 1", foto: "" },
+      { nisn: "3113397287", nama: "Andrian Pertama", kelas: "X TK 1", foto: "" },
+      { nisn: "118165071", nama: "Beni Aprilidan", kelas: "X TK 1", foto: "" },
+      { nisn: "3118546789", nama: "Dedi Sukandi", kelas: "X TK 1", foto: "" },
+      { nisn: "0107764373", nama: "Habib Alwi", kelas: "X TK 1", foto: "" },
+      { nisn: "0117842831", nama: "Halimun Hakim", kelas: "X TK 1", foto: "" },
+      { nisn: "0117286874", nama: "Intan Nuraini", kelas: "X TK 1", foto: "" },
+      { nisn: "112632966", nama: "Iqbal Maulana", kelas: "X TK 1", foto: "" },
+      { nisn: "115217324", nama: "Khairul Azmi", kelas: "X TK 1", foto: "" },
+      { nisn: "114926779", nama: "M Nopal Saputra", kelas: "X TK 1", foto: "" },
+      { nisn: "0109217686", nama: "M Satria Varozy", kelas: "X TK 1", foto: "" },
+      { nisn: "108240208", nama: "M. Saleh Ferdiansyah", kelas: "X TK 1", foto: "" },
+      { nisn: "104219671", nama: "Moh. Putra Alfian", kelas: "X TK 1", foto: "" },
+      { nisn: "0098916612", nama: "Muhajirin", kelas: "X TK 1", foto: "" },
+      { nisn: "95744915", nama: "Muhamad Zakaria", kelas: "X TK 1", foto: "" },
+      { nisn: "107233384", nama: "Muhammad Dapin Aziz", kelas: "X TK 1", foto: "" },
+      { nisn: "119695398", nama: "Muhammad Rifqi Pratama", kelas: "X TK 1", foto: "" },
+      { nisn: "119870279", nama: "Muhammad Zainul Hikam", kelas: "X TK 1", foto: "" },
+      { nisn: "103898643", nama: "Putri Ananta Zaliyanti", kelas: "X TK 1", foto: "" },
+      { nisn: "114825633", nama: "Radit Gigih Purnama", kelas: "X TK 1", foto: "" },
+      { nisn: "111133039", nama: "Rafael Efendi", kelas: "X TK 1", foto: "" },
+      { nisn: "3095963495", nama: "Rizki Alif Septiawan", kelas: "X TK 1", foto: "" },
+      { nisn: "3110507477", nama: "Ronal", kelas: "X TK 1", foto: "" },
+      { nisn: "3116096214", nama: "Saiful Fahmi", kelas: "X TK 1", foto: "" },
+      { nisn: "0107651549", nama: "Wahjudi", kelas: "X TK 1", foto: "" },
+      { nisn: "0103972079", nama: "Zarkasi Irvan", kelas: "X TK 1", foto: "" },
+      
+      // Data Kelas X TK 2
+      { nisn: "99914468", nama: "Abil Sahputra", kelas: "X TK 2", foto: "" },
+      { nisn: "103719825", nama: "Alvino Rafa Novryan", kelas: "X TK 2", foto: "" },
+      { nisn: "108142807", nama: "Andri Wijaya", kelas: "X TK 2", foto: "" },
+      { nisn: "0112356210", nama: "Babus Firdaus", kelas: "X TK 2", foto: "" },
+      { nisn: "125737655", nama: "Dedi Santuri", kelas: "X TK 2", foto: "" },
+      { nisn: "108334400", nama: "Dimas Falentino", kelas: "X TK 2", foto: "" },
+      { nisn: "116279636", nama: "Faruq Abdul Aziz", kelas: "X TK 2", foto: "" },
+      { nisn: "102356022", nama: "Haekal", kelas: "X TK 2", foto: "" },
+      { nisn: "119538266", nama: "Halqi Apriyadi Habibullah", kelas: "X TK 2", foto: "" },
+      { nisn: "95804580", nama: "Hazul Azmi", kelas: "X TK 2", foto: "" },
+      { nisn: "774792988", nama: "Irfan Maulana", kelas: "X TK 2", foto: "" },
+      { nisn: "0089387663", nama: "Juliadi Adriawan", kelas: "X TK 2", foto: "" },
+      { nisn: "3112190310", nama: "Jumawal", kelas: "X TK 2", foto: "" },
+      { nisn: "3112213347", nama: "Kasdi", kelas: "X TK 2", foto: "" },
+      { nisn: "108578639", nama: "Laelatul Hafizah", kelas: "X TK 2", foto: "" },
+      { nisn: "89831915", nama: "Lalu Gading Purnawijaya", kelas: "X TK 2", foto: "" },
+      { nisn: "111326081", nama: "M Fauzan Ibror", kelas: "X TK 2", foto: "" },
+      { nisn: "3114900865", nama: "M. Irfan Ibrahim", kelas: "X TK 2", foto: "" },
+      { nisn: "3118269961", nama: "M. Suhendar Hariri", kelas: "X TK 2", foto: "" },
+      { nisn: "0103694826", nama: "Mahyudi", kelas: "X TK 2", foto: "" },
+      { nisn: "111471527", nama: "Muhamad Jayadi", kelas: "X TK 2", foto: "" },
+      { nisn: "111981065", nama: "Muhammad Asrulloh", kelas: "X TK 2", foto: "" },
+      { nisn: "3116156590", nama: "Muhammad Azka Akbar", kelas: "X TK 2", foto: "" },
+      { nisn: "0109541851", nama: "Noviana", kelas: "X TK 2", foto: "" },
+      { nisn: "115082092", nama: "Raditya Bintang Anugrah", kelas: "X TK 2", foto: "" },
+      { nisn: "0118439068", nama: "Rafa Nabil Putra", kelas: "X TK 2", foto: "" },
+      { nisn: "0109337290", nama: "Riki Saputra", kelas: "X TK 2", foto: "" },
+      { nisn: "111533335", nama: "Rizwan Affandi", kelas: "X TK 2", foto: "" },
+      { nisn: "3124015898", nama: "Saiful Azhari", kelas: "X TK 2", foto: "" },
+      { nisn: "0096514415", nama: "Sulhan", kelas: "X TK 2", foto: "" },
+	  
+      // Data Kelas X TESHA
+      { nisn: "0000", nama: "Adli Rehan", kelas: "X TESHA", foto: "" },
+      { nisn: "0113501288", nama: "Budiarja", kelas: "X TESHA", foto: "" },
+      { nisn: "0111616032", nama: "Daud Perdana", kelas: "X TESHA", foto: "" },
+      { nisn: "107074550", nama: "Erwin Sanjaya", kelas: "X TESHA", foto: "" },
+      { nisn: "0117842831", nama: "Halimun Hakim", kelas: "X TESHA", foto: "" },
+      { nisn: "0000", nama: "M. Firman Utama", kelas: "X TESHA", foto: "" },
+      { nisn: "0109217686", nama: "M. Satria Farozy", kelas: "X TESHA", foto: "" },
+      { nisn: "105921421", nama: "M. Yunus", kelas: "X TESHA", foto: "" },
+      { nisn: "0106565772", nama: "Muammar Arafat", kelas: "X TESHA", foto: "" },
+      { nisn: "111991501", nama: "Muhamad Aden", kelas: "X TESHA", foto: "" },
+      { nisn: "0125359475", nama: "Rion Anggara Saputra", kelas: "X TESHA", foto: "" },
+      { nisn: "111533335", nama: "Rizwan Afandi", kelas: "X TESHA", foto: "" },
+	  { nisn: "116835507", nama: "Tanto Winata", kelas: "X TESHA", foto: "" },
+      
+      // Data Kelas XI TITL
+      { nisn: "0184729103", nama: "Abdul Muhti", kelas: "XI TITL", foto: "" },
+      { nisn: "0129384751", nama: "Argya Al Ghibran Pratama", kelas: "XI TITL", foto: "" },
+      { nisn: "0193847201", nama: "Diki Wahyudi", kelas: "XI TITL", foto: "" },
+      { nisn: "0172635489", nama: "Firza Wananda", kelas: "XI TITL", foto: "" },
+      { nisn: "0148392015", nama: "Hasan Basri", kelas: "XI TITL", foto: "" },
+      { nisn: "0165748392", nama: "Herma Rahma Yulianda", kelas: "XI TITL", foto: "" },
+      { nisn: "0139204857", nama: "Ibnu Wathan", kelas: "XI TITL", foto: "" },
+      { nisn: "0158392014", nama: "Lalu Ade Dwi Anggian", kelas: "XI TITL", foto: "" },
+      { nisn: "0182736450", nama: "Mahendra Irawan", kelas: "XI TITL", foto: "" },
+      { nisn: "0194837261", nama: "Marzuki Ali", kelas: "XI TITL", foto: "" },
+      { nisn: "0120493857", nama: "Moh. Haetami", kelas: "XI TITL", foto: "" },
+      { nisn: "0173829104", nama: "Muh. Raffa Khoirul Azzam", kelas: "XI TITL", foto: "" },
+      { nisn: "0162534109", nama: "Muhammad Reza", kelas: "XI TITL", foto: "" },
+      { nisn: "0138492017", nama: "Rizki Pratama", kelas: "XI TITL", foto: "" },
+      { nisn: "0157483920", nama: "Suherman", kelas: "XI TITL", foto: "" },
+      { nisn: "0183920147", nama: "Tamhiz", kelas: "XI TITL", foto: "" },
+      { nisn: "0192837465", nama: "Zihandi Alan Arzaki", kelas: "XI TITL", foto: "" },
+	  
+      // Data Kelas XI TJTL
+      { nisn: "0138492015", nama: "Abdul Aziz", kelas: "XI TJTL", foto: "" },
+      { nisn: "0172635489", nama: "Arip Hidayatullah", kelas: "XI TJTL", foto: "" },
+      { nisn: "0193847201", nama: "Azan Saputra", kelas: "XI TJTL", foto: "" },
+      { nisn: "0129384751", nama: "Fairuzzaini", kelas: "XI TJTL", foto: "" },
+      { nisn: "0184729103", nama: "Gede Agus Pramasetya", kelas: "XI TJTL", foto: "" },
+      { nisn: "0165748392", nama: "Haekal Ramdhan", kelas: "XI TJTL", foto: "" },
+      { nisn: "0148392015", nama: "Lalu Deny Hariadi", kelas: "XI TJTL", foto: "" },
+      { nisn: "0139204857", nama: "Lalu Panji Wijaya Saputra", kelas: "XI TJTL", foto: "" },
+      { nisn: "0158392014", nama: "Lalu Raditya Roni Saputra", kelas: "XI TJTL", foto: "" },
+      { nisn: "0182736450", nama: "M. Erwin", kelas: "XI TJTL", foto: "" },
+      { nisn: "0194837261", nama: "M. Ricki Ikbal", kelas: "XI TJTL", foto: "" },
+      { nisn: "0120493857", nama: "Muhammad Aditya Juniar", kelas: "XI TJTL", foto: "" },
+      { nisn: "0173829104", nama: "Muhammad Syahrul Tanzil", kelas: "XI TJTL", foto: "" },
+      { nisn: "0162534109", nama: "Rio Ferdinand", kelas: "XI TJTL", foto: "" },
+      { nisn: "0157483920", nama: "Sandi Irawan", kelas: "XI TJTL", foto: "" },
+      { nisn: "0183920147", nama: "Zadil Ruzahan", kelas: "XI TJTL", foto: "" },
+
+      // Data Kelas XI TPTU
+      { nisn: "0138492015", nama: "Abdul Aziz", kelas: "XI TJTL", foto: "" },
+      { nisn: "0184729103", nama: "Ahmad Sabudin", kelas: "XI TPTU", foto: "" },
+      { nisn: "0129384751", nama: "Aldy", kelas: "XI TPTU", foto: "" },
+      { nisn: "0193847201", nama: "Andika Santuri", kelas: "XI TPTU", foto: "" },
+      { nisn: "0172635489", nama: "Bayu Andika", kelas: "XI TPTU", foto: "" },
+      { nisn: "0148392015", nama: "Fandi Irawan", kelas: "XI TPTU", foto: "" },
+      { nisn: "0165748392", nama: "Farizal Hikam", kelas: "XI TPTU", foto: "" },
+      { nisn: "0139204857", nama: "Fery Firmansyah", kelas: "XI TPTU", foto: "" },
+      { nisn: "0158392014", nama: "Haekal Azmi", kelas: "XI TPTU", foto: "" },
+      { nisn: "0182736450", nama: "Hendra Kurniawan", kelas: "XI TPTU", foto: "" },
+      { nisn: "0194837261", nama: "Maulana Iqbal", kelas: "XI TPTU", foto: "" },
+      { nisn: "0120493857", nama: "Muhamad Fikri Al Islami", kelas: "XI TPTU", foto: "" },
+      { nisn: "0173829104", nama: "Muhamat Saleh", kelas: "XI TPTU", foto: "" },
+      { nisn: "0162534109", nama: "Muhammad Hadrian", kelas: "XI TPTU", foto: "" },
+      { nisn: "0138492017", nama: "Paesal Aziz", kelas: "XI TPTU", foto: "" },
+      { nisn: "0157483920", nama: "Rama Ramdani", kelas: "XI TPTU", foto: "" },
+      { nisn: "0183920147", nama: "Riswan Efendi", kelas: "XI TPTU", foto: "" },
+
+      // Data Kelas XII TITL 
+      { nisn: "2400101", nama: "Abdul Mukti", kelas: "XII TITL", foto: "" },
+      { nisn: "2400102", nama: "Ahmad Suherman", kelas: "XII TITL", foto: "" },
+      { nisn: "2400103", nama: "Alwani Laika", kelas: "XII TITL", foto: "" },
+      { nisn: "2400104", nama: "Anisa", kelas: "XII TITL", foto: "" },
+      { nisn: "2400105", nama: "Baki Nasuha", kelas: "XII TITL", foto: "" },
+      { nisn: "2400106", nama: "Baiq Widya Luna Kusuma Dewi", kelas: "XII TITL", foto: "" },
+      { nisn: "2400107", nama: "Bayu Saputra", kelas: "XII TITL", foto: "" },
+      { nisn: "2400108", nama: "Duny Ardika Pratama", kelas: "XII TITL", foto: "" },
+      { nisn: "2400109", nama: "Fathurrahman", kelas: "XII TITL", foto: "" },
+      { nisn: "2400110", nama: "Lalu Muhammad Aliakbar", kelas: "XII TITL", foto: "" },
+      { nisn: "2400111", nama: "Multazam", kelas: "XII TITL", foto: "" },
+      { nisn: "2400112", nama: "Malik Abdul Aziz", kelas: "XII TITL", foto: "" },
+      { nisn: "2400113", nama: "Muhajirin", kelas: "XII TITL", foto: "" },
+      { nisn: "2400114", nama: "Muhamad Haekal Nurahim", kelas: "XII TITL", foto: "" },
+      { nisn: "2400115", nama: "Selpi Karinsa", kelas: "XII TITL", foto: "" },
+      { nisn: "2400116", nama: "Siti Aisyah", kelas: "XII TITL", foto: "" },
+      { nisn: "2400117", nama: "Wisnu Ariyanto", kelas: "XII TITL", foto: "" },
+      { nisn: "2400118", nama: "Zahrul", kelas: "XII TITL", foto: "" },
+      { nisn: "2400119", nama: "Yadi Saputra", kelas: "XII TITL", foto: "" },
+      { nisn: "2400120", nama: "Zidan Desta Harianto", kelas: "XII TITL", foto: "" },
+      { nisn: "2400121", nama: "Zul Firman", kelas: "XII TITL", foto: "" },
+
+      // Data Kelas XII TJTL
+      { nisn: "2400201", nama: "Adrian Trisno", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400202", nama: "Agus Gunawan Syahban", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400203", nama: "Ahmad Akbar", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400204", nama: "Andika Pratama", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400205", nama: "Anjas Fadel Andika", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400206", nama: "Arya Saputra", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400207", nama: "Baiq Sepa Putri Aprilia", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400208", nama: "Dika Sibnu Sejarah Darumdia", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400209", nama: "Fhaqihun Alif", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400210", nama: "Gina Asri", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400211", nama: "I Putu Diva Yudistira Pramana", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400212", nama: "Irfan Humaidi", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400213", nama: "Martin", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400214", nama: "Muhammad Irhamdi", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400215", nama: "M. Kholid Saputra", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400216", nama: "Reni Alfiana", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400217", nama: "Ruhasa", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400218", nama: "Ruslan", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400219", nama: "Sari Ayu", kelas: "XII TJTL", foto: "" },
+      { nisn: "2400220", nama: "Suel Ahmad Zaki", kelas: "XII TJTL", foto: "" },
+
+      // Data Kelas XII TPTU
+      { nisn: "2400301", nama: "Adam Adrian", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400302", nama: "Ahmad Madani", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400303", nama: "Ahmad Muzakkir", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400304", nama: "Arif Ilham", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400305", nama: "Azfar Zaid Habibulloh", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400306", nama: "Azwan", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400307", nama: "Gigih Ramadhan Junaidi", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400308", nama: "Habib Darul Falah", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400309", nama: "Hilman Maulana", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400310", nama: "Indra Aprianto", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400311", nama: "Jaenul Anwar", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400312", nama: "Juma'ah", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400313", nama: "Muhammad Arjun", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400314", nama: "Muhamad Imron Rohadi", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400315", nama: "Muhammad Ariya Ramadan", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400316", nama: "Muhammad Ega Indrawan", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400317", nama: "M. Ikbal Wahyudi", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400318", nama: "Sahdi", kelas: "XII TPTU", foto: "" },
+      { nisn: "2400319", nama: "Sahlur Ridho", kelas: "XII TPTU", foto: "" },
+    ];
+
+    // ==========================================
+    // 2. STATE APLIKASI
+    // ==========================================
+    let kelasAktif = LIST_KELAS[0];
+    let dataKehadiranSiswa = {};
+
+    // ==========================================
+    // 3. EVENT LISTENERS & INISIALISASI
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('inputTanggal').value = today;
+
+      lucide.createIcons();
+
+      renderDropdownMapel();
+      renderDropdownKelas();
+      setKelasAktif(LIST_KELAS[0]);
+    });
+
+    // ==========================================
+    // 4. LOGIC / COMPONENT RENDERING
+    // ==========================================
+    function renderDropdownMapel() {
+      const selectMapel = document.getElementById('selectMapel');
+      selectMapel.innerHTML = "";
+      LIST_MATA_PELAJARAN.forEach(mapel => {
+        const option = document.createElement('option');
+        option.value = mapel;
+        option.textContent = mapel;
+        selectMapel.appendChild(option);
+      });
+    }
+
+    function renderDropdownKelas() {
+      const selectKelas = document.getElementById('selectKelas');
+      selectKelas.innerHTML = "";
+      LIST_KELAS.forEach(kelas => {
+        const option = document.createElement('option');
+        option.value = kelas;
+        option.textContent = kelas;
+        selectKelas.appendChild(option);
+      });
+
+      selectKelas.addEventListener('change', (e) => {
+        setKelasAktif(e.target.value);
+      });
+    }
+
+    function setKelasAktif(kelas) {
+      kelasAktif = kelas;
+      
+      const selectKelas = document.getElementById('selectKelas');
+      if (selectKelas && selectKelas.value !== kelas) {
+        selectKelas.value = kelas;
+      }
+
+      document.getElementById('infoKelasAktif').textContent = kelas;
+
+      const siswaKelasIni = getSiswaByKelas(kelas);
+      document.getElementById('statTotalSiswa').textContent = `${siswaKelasIni.length} Siswa`;
+
+      siswaKelasIni.forEach(siswa => {
+        if (!dataKehadiranSiswa[siswa.nisn]) {
+          dataKehadiranSiswa[siswa.nisn] = 'Hadir';
+        }
+      });
+
+      renderDaftarSiswa(siswaKelasIni);
+      updateStatistik();
+    }
+
+    function getSiswaByKelas(kelas) {
+      return DATABASE_SISWA.filter(siswa => siswa.kelas === kelas);
+    }
+
+    function extractSpreadsheetId(url) {
+      if (!url) return "";
+      const matches = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+      if (matches && matches[1]) {
+        return matches[1];
+      }
+      return url;
+    }
+
+    function getDirectImageUrl(driveLink) {
+      if (!driveLink) return "";
+      let fileId = "";
+      if (driveLink.includes('/file/d/')) {
+        const matches = driveLink.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (matches && matches[1]) fileId = matches[1];
+      } else if (driveLink.includes('id=')) {
+        const urlParams = new URLSearchParams(driveLink.split('?')[1]);
+        fileId = urlParams.get('id');
+      } else {
+        fileId = driveLink;
+      }
+      if (fileId) {
+        return `https://lh3.googleusercontent.com/d/${fileId}=s120`;
+      }
+      return "";
+    }
+
+    function handleImageError(img) {
+      img.onerror = null;
+      img.parentElement.innerHTML = `
+        <div class="w-full h-full flex items-center justify-center text-red-400 bg-slate-100 rounded-xl">
+          <i data-lucide="image-off" class="w-4 h-4"></i>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function bukaModalFoto(nama, nisn, fotoUrl) {
+      const modal = document.getElementById('modalFoto');
+      const img = document.getElementById('imgPratinjau');
+      const namaTxt = document.getElementById('namaPratinjau');
+      const nisnTxt = document.getElementById('nisnPratinjau');
+
+      namaTxt.textContent = nama;
+      nisnTxt.textContent = `NISN: ${nisn}`;
+
+      if (fotoUrl) {
+        const cleanId = fotoUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)?.[1] || fotoUrl;
+        img.src = `https://lh3.googleusercontent.com/d/${cleanId}=s400`;
+        img.className = "w-full h-full object-cover";
+      } else {
+        img.src = `https://placehold.co/400x400/f1f5f9/cbd5e1?text=Tanpa+Foto`;
+        img.className = "w-full h-full object-contain p-8";
+      }
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function tutupModalFoto() {
+      document.getElementById('modalFoto').classList.add('hidden');
+    }
+
+    function getStatusBadgeClass(status) {
+      switch(status) {
+        case 'Hadir': return 'bg-emerald-50 text-emerald-700 border border-emerald-100';
+        case 'Alpa': return 'bg-red-50 text-red-700 border border-red-100';
+        case 'Izin': return 'bg-amber-50 text-amber-700 border border-amber-100';
+        case 'Sakit': return 'bg-orange-50 text-orange-700 border border-orange-100';
+        case 'Telat': return 'bg-sky-50 text-sky-700 border border-sky-100';
+        default: return 'bg-slate-50 text-slate-500';
+      }
+    }
+
+    function renderDaftarSiswa(siswaList) {
+      const container = document.getElementById('daftarSiswaContainer');
+      container.innerHTML = "";
+      document.getElementById('jumlahSiswa').textContent = siswaList.length;
+
+      if (siswaList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 bg-white rounded-3xl border-2 border-slate-700 text-slate-400 shadow-sm">
+            <i data-lucide="users" class="w-8 h-8 mx-auto mb-2 opacity-55 text-slate-300"></i>
+            <p class="text-xs font-bold text-slate-500">Belum ada data siswa di kelas ini</p>
+            <p class="text-[10px] mt-1 text-slate-400">Tambahkan data siswa di dalam kode program.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      siswaList.forEach((siswa, index) => {
+        const nNo = index + 1;
+        const statusAktif = dataKehadiranSiswa[siswa.nisn] || 'Hadir';
+        
+        let fotoHtml = `
+          <div onclick="bukaModalFoto('${siswa.nama}', '${siswa.nisn}', '')" class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center flex-shrink-0 border border-slate-200 cursor-pointer hover:bg-slate-200 transition" title="Lihat Foto">
+            <i data-lucide="user" class="w-5 h-5 text-slate-500"></i>
+          </div>
+        `;
+        
+        if (siswa.foto) {
+          const directUrl = getDirectImageUrl(siswa.foto);
+          fotoHtml = `
+            <div onclick="bukaModalFoto('${siswa.nama}', '${siswa.nisn}', '${siswa.foto}')" class="w-12 h-12 rounded-2xl overflow-hidden flex-shrink-0 border border-slate-200 bg-slate-100 relative cursor-pointer group hover:scale-105 active:scale-95 transition-all duration-200" title="Ketuk untuk perbesar foto">
+              <img src="${directUrl}" alt="Foto ${siswa.nama}" class="w-full h-full object-cover" loading="lazy" onerror="handleImageError(this)">
+              <div class="absolute inset-0 bg-indigo-900/10 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                <i data-lucide="eye" class="w-4 h-4 text-white drop-shadow-md"></i>
+              </div>
+            </div>
+          `;
+        }
+
+        const btnClassBase = "h-12 rounded-2xl flex flex-col items-center justify-center border transition-all duration-200 active:scale-95 shadow-sm";
+        
+        const btnHadir = statusAktif === 'Hadir' 
+          ? "bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-500/10" 
+          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+          
+        const btnAlpa = statusAktif === 'Alpa' 
+          ? "bg-red-500 text-white border-red-500 shadow-md shadow-red-500/20 ring-2 ring-red-500/10" 
+          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+          
+        const btnIzin = statusAktif === 'Izin' 
+          ? "bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20 ring-2 ring-amber-500/10" 
+          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+          
+        const btnSakit = statusAktif === 'Sakit' 
+          ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20 ring-2 ring-orange-500/10" 
+          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+          
+        const btnTelat = statusAktif === 'Telat' 
+          ? "bg-sky-500 text-white border-sky-500 shadow-md shadow-sky-500/20 ring-2 ring-sky-500/10" 
+          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-3xl border-2 border-slate-800 shadow-[0_4px_16px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.12)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col gap-3.5";
+        
+        card.innerHTML = `
+          <!-- Baris 1: Informasi Dasar & Badge Status Aktif -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-xs font-extrabold text-slate-300 w-4">${nNo}</span>
+              ${fotoHtml}
+              <div class="min-w-0 flex-1">
+                <h4 class="text-sm font-bold text-slate-800 truncate leading-snug">${siswa.nama}</h4>
+                <p class="text-[11px] text-slate-400 font-semibold tracking-wider mt-0.5">NISN: ${siswa.nisn}</p>
+              </div>
+            </div>
+            
+            <span class="text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider ${getStatusBadgeClass(statusAktif)}">
+              ${statusAktif}
+            </span>
+          </div>
+
+          <!-- Baris 2: Opsi Kehadiran Tombol Besar -->
+          <div class="grid grid-cols-5 gap-2">
+            <button onclick="setStatusHadir('${siswa.nisn}', 'Hadir')" class="${btnClassBase} ${btnHadir}" title="Hadir">
+              <span class="text-sm font-extrabold leading-none">H</span>
+              <span class="text-[8px] font-bold mt-1 opacity-80 uppercase tracking-wide">Hadir</span>
+            </button>
+            <button onclick="setStatusHadir('${siswa.nisn}', 'Alpa')" class="${btnClassBase} ${btnAlpa}" title="Alpa">
+              <span class="text-sm font-extrabold leading-none">A</span>
+              <span class="text-[8px] font-bold mt-1 opacity-80 uppercase tracking-wide">Alpa</span>
+            </button>
+            <button onclick="setStatusHadir('${siswa.nisn}', 'Izin')" class="${btnClassBase} ${btnIzin}" title="Izin">
+              <span class="text-sm font-extrabold leading-none">I</span>
+              <span class="text-[8px] font-bold mt-1 opacity-80 uppercase tracking-wide">Izin</span>
+            </button>
+            <button onclick="setStatusHadir('${siswa.nisn}', 'Sakit')" class="${btnClassBase} ${btnSakit}" title="Sakit">
+              <span class="text-sm font-extrabold leading-none">S</span>
+              <span class="text-[8px] font-bold mt-1 opacity-80 uppercase tracking-wide">Sakit</span>
+            </button>
+            <button onclick="setStatusHadir('${siswa.nisn}', 'Telat')" class="${btnClassBase} ${btnTelat}" title="Telat">
+              <span class="text-sm font-extrabold leading-none">T</span>
+              <span class="text-[8px] font-bold mt-1 opacity-80 uppercase tracking-wide">Telat</span>
+            </button>
+          </div>
+        `;
+        
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function setStatusHadir(nisn, status) {
+      dataKehadiranSiswa[nisn] = status;
+      setKelasAktif(kelasAktif);
+    }
+
+    function setSemuaHadir() {
+      const siswaList = getSiswaByKelas(kelasAktif);
+      siswaList.forEach(siswa => {
+        dataKehadiranSiswa[siswa.nisn] = 'Hadir';
+      });
+      setKelasAktif(kelasAktif);
+      tampilkanToast("Semua siswa di kelas ini diset Hadir");
+    }
+
+    function updateStatistik() {
+      const siswaList = getSiswaByKelas(kelasAktif);
+      let stats = { Hadir: 0, Alpa: 0, Izin: 0, Sakit: 0, Telat: 0 };
+      
+      siswaList.forEach(siswa => {
+        const stat = dataKehadiranSiswa[siswa.nisn] || 'Hadir';
+        if (stats[stat] !== undefined) {
+          stats[stat]++;
+        }
+      });
+
+      document.getElementById('statHadir').textContent = stats.Hadir;
+      document.getElementById('statAlpa').textContent = stats.Alpa;
+      document.getElementById('statIzin').textContent = stats.Izin;
+      document.getElementById('statSakit').textContent = stats.Sakit;
+      document.getElementById('statTelat').textContent = stats.Telat;
+    }
+
+    // ==========================================
+    // PERBAIKAN FITUR SHARE WHATSAPP (NISN DIHAPUS)
+    // ==========================================
+    function susunPesanRekapan() {
+      const tgl = document.getElementById('inputTanggal').value;
+      const mapel = document.getElementById('selectMapel').value;
+      const formattedDate = formatTanggalIndonesia(tgl);
+
+      const siswaList = getSiswaByKelas(kelasAktif);
+      let stats = { Hadir: 0, Alpa: 0, Izin: 0, Sakit: 0, Telat: 0 };
+      
+      let teksDaftar = "";
+      siswaList.forEach((siswa, index) => {
+        const status = dataKehadiranSiswa[siswa.nisn] || 'Hadir';
+        stats[status]++;
+        
+        let lambang = "✅";
+        if (status === "Alpa") lambang = "❌";
+        if (status === "Izin") lambang = "🟡";
+        if (status === "Sakit") lambang = "🧡";
+        if (status === "Telat") lambang = "🔵";
+
+        // NISN DIHAPUS DARI TEKS DI SINI
+        teksDaftar += `${index + 1}. ${siswa.nama} ➔ *${status.toUpperCase()}* ${lambang}\n`;
+      });
+
+      let templatePesan = `*🔴 LAPORAN DAFTAR HADIR SISWA*\n`;
+      templatePesan += `-------------------------------------------\n`;
+      templatePesan += `📅 *Hari/Tgl* : ${formattedDate}\n`;
+      templatePesan += `🏫 *Kelas* : ${kelasAktif}\n`;
+      templatePesan += `📚 *Mapel* : ${mapel}\n`;
+      templatePesan += `-------------------------------------------\n\n`;
+      templatePesan += teksDaftar;
+      templatePesan += `\n-------------------------------------------\n`;
+      templatePesan += `*📊 RINGKASAN ABSENSI:*\n`;
+      templatePesan += `🟢 Hadir : ${stats.Hadir} siswa\n`;
+      templatePesan += `🔴 Alpa : ${stats.Alpa} siswa\n`;
+      templatePesan += `🟡 Izin : ${stats.Izin} siswa\n`;
+      templatePesan += `🧡 Sakit : ${stats.Sakit} siswa\n`;
+      templatePesan += `🔵 Telat : ${stats.Telat} siswa\n`;
+      templatePesan += `👥 *Total Siswa* : ${siswaList.length} siswa\n`;
+      templatePesan += `-------------------------------------------`;
+
+      return templatePesan;
+    }
+
+    function bagikanKeWhatsApp() {
+      const text = susunPesanRekapan();
+      const encodedText = encodeURIComponent(text);
+      const urlWa = `https://api.whatsapp.com/send?text=${encodedText}`;
+      
+      window.open(urlWa, '_blank');
+    }
+
+    function formatTanggalIndonesia(dateString) {
+      if (!dateString) return "-";
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const date = new Date(dateString);
+      return date.toLocaleDateString('id-ID', options);
+    }
+
+    async function simpanKeSheets() {
+      const gasUrl = CONFIG_WEB_APP_URL.trim();
+      const sheetLink = CONFIG_SPREADSHEET_URL.trim();
+      
+      if (!gasUrl || gasUrl.includes("...") || gasUrl === "" || gasUrl.startsWith("https://script.google.com/macros/s/...")) {
+        tampilkanToast("Silakan atur & isi 'CONFIG_WEB_APP_URL' di bagian atas kode program!");
+        return;
+      }
+
+      if (!sheetLink || sheetLink.includes("...") || sheetLink === "" || sheetLink.startsWith("https://docs.google.com/spreadsheets/d/...")) {
+        tampilkanToast("Silakan atur & isi 'CONFIG_SPREADSHEET_URL' di bagian atas kode program!");
+        return;
+      }
+
+      const tgl = document.getElementById('inputTanggal').value;
+      const mapel = document.getElementById('selectMapel').value;
+      const siswaList = getSiswaByKelas(kelasAktif);
+
+      if (siswaList.length === 0) {
+        tampilkanToast("Tidak ada data siswa untuk disimpan!");
+        return;
+      }
+
+      const spreadsheetId = extractSpreadsheetId(sheetLink);
+
+      const payload = {
+        date: tgl,
+        subject: mapel,
+        class: kelasAktif,
+        spreadsheetId: spreadsheetId,
+        attendance: siswaList.map(siswa => ({
+          nisn: siswa.nisn,
+          name: siswa.nama,
+          status: dataKehadiranSiswa[siswa.nisn] || 'Hadir'
+        }))
+      };
+
+      const btn = document.getElementById('btnSimpanSheets');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"></span> Mengirim...`;
+
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          mode: 'no-cors', 
+          headers: {
+            'Content-Type': 'text/plain',
+          },
+          body: JSON.stringify(payload)
+        });
+
+        tampilkanToast(`Mengirim ke Spreadsheet... Cek sheet "${kelasAktif}" Anda.`);
+      } catch (error) {
+        console.error("Terjadi galat:", error);
+        tampilkanToast("Gagal mengirim data. Periksa koneksi internet.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    function tampilkanToast(pesan) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      
+      toastMsg.textContent = pesan;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
