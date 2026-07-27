@@ -4,39 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftar Hadir Siswa - Premium</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    /* Kustomisasi scrollbar halus */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="bg-slate-50/50 text-slate-800 min-h-screen pb-12">
 
-  <!-- TOP BAR (Header & Title) -->
   <header class="bg-white/80 backdrop-blur-md border-b border-slate-100/80 sticky top-0 z-30 shadow-sm">
     <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center space-x-3">
@@ -52,35 +35,25 @@
   </header>
 
   <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
-
-    <!-- BAGIAN FORM UTAMA (Tanggal, Kelas, Mapel) -->
     <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
       <div class="grid grid-cols-2 gap-4">
-        <!-- Tanggal Manual -->
         <div>
           <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Hari & Tanggal</label>
           <input type="date" id="inputTanggal" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
         </div>
-        
-        <!-- Pilihan Kelas -->
         <div>
           <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Pilih Kelas</label>
           <select id="selectKelas" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
-            <!-- Akan diisi otomatis oleh JS -->
           </select>
         </div>
       </div>
-
-      <!-- Pilihan Mata Pelajaran -->
       <div>
         <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Mata Pelajaran</label>
         <select id="selectMapel" class="w-full text-sm bg-slate-50 border border-slate-200/70 rounded-2xl px-3.5 py-3 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
-          <!-- Akan diisi otomatis oleh JS -->
         </select>
       </div>
     </section>
 
-    <!-- RINGKASAN KEHADIRAN KELAS SAAT INI -->
     <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 shadow-md shadow-indigo-900/10 flex flex-col gap-3">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div>
@@ -117,7 +90,6 @@
       </div>
     </section>
 
-    <!-- DAFTAR SISWA -->
     <section class="space-y-3.5">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Daftar Siswa (<span id="jumlahSiswa">0</span>)</h2>
@@ -126,21 +98,15 @@
         </button>
       </div>
       
-      <!-- Wadah List Siswa -->
-      <div id="daftarSiswaContainer" class="space-y-3.5">
-        <!-- Generasi dinamis via JS -->
-      </div>
+      <div id="daftarSiswaContainer" class="space-y-3.5"></div>
     </section>
 
-    <!-- TOMBOL AKSI UTAMA -->
     <section class="grid grid-cols-2 gap-4 pt-3">
-      <!-- Simpan ke Sheets -->
       <button onclick="simpanKeSheets()" id="btnSimpanSheets" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-600/10 hover:shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 text-sm">
         <i data-lucide="file-spreadsheet" class="w-4.5 h-4.5"></i>
         <span>Kirim Ke Sheets</span>
       </button>
 
-      <!-- Kirim WA -->
       <button onclick="bagikanKeWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg shadow-green-600/10 hover:shadow-green-600/20 transition-all flex items-center justify-center gap-2 text-sm">
         <i data-lucide="share-2" class="w-4.5 h-4.5"></i>
         <span>Share WA</span>
@@ -149,7 +115,6 @@
 
   </main>
 
-  <!-- MODAL PRATINJAU FOTO -->
   <div id="modalFoto" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4 hidden" onclick="tutupModalFoto()">
     <div class="relative max-w-sm w-full bg-white rounded-3xl p-3.5 overflow-hidden shadow-2xl flex flex-col items-center" onclick="event.stopPropagation()">
       <button onclick="tutupModalFoto()" class="absolute right-4 top-4 bg-slate-100 hover:bg-slate-200 text-slate-600 p-2.5 rounded-full transition z-10">
@@ -165,65 +130,25 @@
     </div>
   </div>
 
-  <!-- NOTIFICATION TOAST -->
   <div id="toastNotification" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-lg z-50 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
     <i data-lucide="info" class="w-4 h-4 text-indigo-400"></i>
     <span id="toastMessage">Pesan</span>
   </div>
 
-  <!-- JAVASCRIPT LOGIC & DATABASE -->
   <script>
-    // ==========================================
-    // A. CONFIG KONEKSI SPREADSHEET
-    // ==========================================
-    const CONFIG_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyR1_iaDTUAa8yEb1iwY_5kxI3bvqZ-3DwU6ZRb3_07b4pbhbGqw5dVpsa38ATwZmzx/exec"; 
+    // MASUKKAN URL BARU DISINI
+    const CONFIG_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyatu3ZOvbobAcHhQq4-Vk_PRzITmmaamvOEvt8F8Ns_63OEJyMfFVC9SY-XszwHXzC/exec"; 
     const CONFIG_SPREADSHEET_URL = "https://docs.google.com/spreadsheets/d/1BsncRgHcDU_IF4pwNQOXmgNQvqMODHgJtINHEM9ETlc/edit?gid=1528441467#gid=1528441467";
 
-
-    // ==========================================
-    // B. DATA MASTER (MATA PELAJARAN DAN SISWA)
-    // ==========================================
     const LIST_MATA_PELAJARAN = [
-      "PDE",
-      "DLE",
-      "GTL",
-      "DDTET",
-      "IPL",
-      "KIK",
-      "IML",
-      "ITL",
-      "JDTL",
-      "PJTL",
-      "SKRTU",
-      "TPOA",
-      "SITU",
-      "SIR",
-      "SPA",
-      "TPBM",
-      "PAI",
-      "PKN",
-      "B.Indo",
-      "B.Ing",
-      "MTK",
-      "SI",
-      "SBD",
-      "PJOK",
-      "INF",
-      "PIPAS",
-      "KKA",
-      "Mulok",
+      "PDE", "DLE", "GTL", "DDTET", "IPL", "KIK", "IML", "ITL", "JDTL", 
+      "PJTL", "SKRTU", "TPOA", "SITU", "SIR", "SPA", "TPBM", "PAI", 
+      "PKN", "B.Indo", "B.Ing", "MTK", "SI", "SBD", "PJOK", "INF", "PIPAS", "KKA", "Mulok"
     ];
 
     const LIST_KELAS = [
-      "X TK 1",
-      "X TK 2",
-      "X TESHA",
-      "XI TITL",
-      "XI TJTL",
-      "XI TPTU",
-      "XII TITL",
-      "XII TJTL",
-      "XII TPTU"
+      "X TK 1", "X TK 2", "X TESHA", "XI TITL", "XI TJTL", "XI TPTU", 
+      "XII TITL", "XII TJTL", "XII TPTU"
     ];
 
     const DATABASE_SISWA = [
@@ -292,19 +217,19 @@
       { nisn: "0096514415", nama: "Sulhan", kelas: "X TK 2", foto: "" },
 	  
       // Data Kelas X TESHA
-      { nisn: "0000", nama: "Adli Rehan", kelas: "X TESHA", foto: "" },
-      { nisn: "0113501288", nama: "Budiarja", kelas: "X TESHA", foto: "" },
-      { nisn: "0111616032", nama: "Daud Perdana", kelas: "X TESHA", foto: "" },
-      { nisn: "107074550", nama: "Erwin Sanjaya", kelas: "X TESHA", foto: "" },
-      { nisn: "0117842831", nama: "Halimun Hakim", kelas: "X TESHA", foto: "" },
-      { nisn: "0000", nama: "M. Firman Utama", kelas: "X TESHA", foto: "" },
-      { nisn: "0109217686", nama: "M. Satria Farozy", kelas: "X TESHA", foto: "" },
-      { nisn: "105921421", nama: "M. Yunus", kelas: "X TESHA", foto: "" },
-      { nisn: "0106565772", nama: "Muammar Arafat", kelas: "X TESHA", foto: "" },
-      { nisn: "111991501", nama: "Muhamad Aden", kelas: "X TESHA", foto: "" },
-      { nisn: "0125359475", nama: "Rion Anggara Saputra", kelas: "X TESHA", foto: "" },
-      { nisn: "111533335", nama: "Rizwan Afandi", kelas: "X TESHA", foto: "" },
-	  { nisn: "116835507", nama: "Tanto Winata", kelas: "X TESHA", foto: "" },
+      { nisn: "0000267", nama: "Adli Rehan", kelas: "X TESHA", foto: "" },
+      { nisn: "0113501288", nama: "Budiarja", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1IGq9PmTPff7M8E5N8t3OSJU729nqRwn7/view?usp=sharing" },
+      { nisn: "0111616032", nama: "Daud Perdana", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1q-6VU2rVHDtCY13UXirM8pYarq-n-Rvr/view?usp=drive_link" },
+      { nisn: "107074550", nama: "Erwin Sanjaya", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1wMAwjwr1VgUEzvQBj23Ymi_QqNk1Nw6V/view?usp=drive_link" },
+      { nisn: "0117842831", nama: "Halimun Hakim", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1PnyuEYMXn5TdxQB6v-OQXywjmuj31CvH/view?usp=drive_link" },
+      { nisn: "00002121", nama: "M. Firman Utama", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1rAGT92NmqFXckiZMztSvl3m1fsHxcOsy/view?usp=drive_link" },
+      { nisn: "0109217686", nama: "M. Satria Farozy", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1QnvTLBU4DJCrw_6K4q28GDn9zG9SKw6Y/view?usp=drive_link" },
+      { nisn: "105921421", nama: "M. Yunus", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1biUbrtLEIP2VyDVVoPioO1sirRelMysp/view?usp=drive_link" },
+      { nisn: "0106565772", nama: "Muammar Arafat", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1J-AyDoDrCyyj_0hgAQOs5D52loVKxKz8/view?usp=drive_link" },
+      { nisn: "111991501", nama: "Muhamad Aden", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1_WugZO81VG3el2ctq3H351Y2ay8fDh5M/view?usp=drive_link" },
+      { nisn: "0125359475", nama: "Rion Anggara Saputra", kelas: "X TESHA", foto: "https://drive.google.com/file/d/17YlFoOBjm1qqK1TxlbFhfUmmjY3Li4Zb/view?usp=drive_link" },
+      { nisn: "111533335", nama: "Rizwan Afandi", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1A3WFVDhxmGt5KGa68qeUcK0n2ae1NHeT/view?usp=drive_link" },
+	  { nisn: "1279353938", nama: "Tanto Winata", kelas: "X TESHA", foto: "https://drive.google.com/file/d/1oSTUoXtGnvZbxUyifepVZz6YkLkDS1LE/view?usp=drive_link" },
       
       // Data Kelas XI TITL
       { nisn: "0184729103", nama: "Abdul Muhti", kelas: "XI TITL", foto: "" },
@@ -344,7 +269,6 @@
       { nisn: "0183920147", nama: "Zadil Ruzahan", kelas: "XI TJTL", foto: "" },
 
       // Data Kelas XI TPTU
-      { nisn: "0138492015", nama: "Abdul Aziz", kelas: "XI TJTL", foto: "" },
       { nisn: "0184729103", nama: "Ahmad Sabudin", kelas: "XI TPTU", foto: "" },
       { nisn: "0129384751", nama: "Aldy", kelas: "XI TPTU", foto: "" },
       { nisn: "0193847201", nama: "Andika Santuri", kelas: "XI TPTU", foto: "" },
@@ -429,29 +353,24 @@
       { nisn: "2400319", nama: "Sahlur Ridho", kelas: "XII TPTU", foto: "" },
     ];
 
-    // ==========================================
-    // 2. STATE APLIKASI
-    // ==========================================
     let kelasAktif = LIST_KELAS[0];
     let dataKehadiranSiswa = {};
 
-    // ==========================================
-    // 3. EVENT LISTENERS & INISIALISASI
-    // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('inputTanggal').value = today;
 
       lucide.createIcons();
 
+      DATABASE_SISWA.forEach(siswa => {
+        dataKehadiranSiswa[siswa.nisn] = 'Hadir';
+      });
+
       renderDropdownMapel();
       renderDropdownKelas();
       setKelasAktif(LIST_KELAS[0]);
     });
 
-    // ==========================================
-    // 4. LOGIC / COMPONENT RENDERING
-    // ==========================================
     function renderDropdownMapel() {
       const selectMapel = document.getElementById('selectMapel');
       selectMapel.innerHTML = "";
@@ -480,22 +399,14 @@
 
     function setKelasAktif(kelas) {
       kelasAktif = kelas;
-      
       const selectKelas = document.getElementById('selectKelas');
       if (selectKelas && selectKelas.value !== kelas) {
         selectKelas.value = kelas;
       }
-
       document.getElementById('infoKelasAktif').textContent = kelas;
-
+      
       const siswaKelasIni = getSiswaByKelas(kelas);
       document.getElementById('statTotalSiswa').textContent = `${siswaKelasIni.length} Siswa`;
-
-      siswaKelasIni.forEach(siswa => {
-        if (!dataKehadiranSiswa[siswa.nisn]) {
-          dataKehadiranSiswa[siswa.nisn] = 'Hadir';
-        }
-      });
 
       renderDaftarSiswa(siswaKelasIni);
       updateStatistik();
@@ -508,9 +419,7 @@
     function extractSpreadsheetId(url) {
       if (!url) return "";
       const matches = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
-      if (matches && matches[1]) {
-        return matches[1];
-      }
+      if (matches && matches[1]) return matches[1];
       return url;
     }
 
@@ -526,9 +435,7 @@
       } else {
         fileId = driveLink;
       }
-      if (fileId) {
-        return `https://lh3.googleusercontent.com/d/${fileId}=s120`;
-      }
+      if (fileId) return `https://lh3.googleusercontent.com/d/${fileId}=s120`;
       return "";
     }
 
@@ -559,7 +466,6 @@
         img.src = `https://placehold.co/400x400/f1f5f9/cbd5e1?text=Tanpa+Foto`;
         img.className = "w-full h-full object-contain p-8";
       }
-
       modal.classList.remove('hidden');
       lucide.createIcons();
     }
@@ -589,7 +495,6 @@
           <div class="text-center py-10 bg-white rounded-3xl border-2 border-slate-700 text-slate-400 shadow-sm">
             <i data-lucide="users" class="w-8 h-8 mx-auto mb-2 opacity-55 text-slate-300"></i>
             <p class="text-xs font-bold text-slate-500">Belum ada data siswa di kelas ini</p>
-            <p class="text-[10px] mt-1 text-slate-400">Tambahkan data siswa di dalam kode program.</p>
           </div>
         `;
         lucide.createIcons();
@@ -605,7 +510,6 @@
             <i data-lucide="user" class="w-5 h-5 text-slate-500"></i>
           </div>
         `;
-        
         if (siswa.foto) {
           const directUrl = getDirectImageUrl(siswa.foto);
           fotoHtml = `
@@ -619,32 +523,16 @@
         }
 
         const btnClassBase = "h-12 rounded-2xl flex flex-col items-center justify-center border transition-all duration-200 active:scale-95 shadow-sm";
-        
-        const btnHadir = statusAktif === 'Hadir' 
-          ? "bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-500/10" 
-          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
-          
-        const btnAlpa = statusAktif === 'Alpa' 
-          ? "bg-red-500 text-white border-red-500 shadow-md shadow-red-500/20 ring-2 ring-red-500/10" 
-          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
-          
-        const btnIzin = statusAktif === 'Izin' 
-          ? "bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20 ring-2 ring-amber-500/10" 
-          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
-          
-        const btnSakit = statusAktif === 'Sakit' 
-          ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20 ring-2 ring-orange-500/10" 
-          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
-          
-        const btnTelat = statusAktif === 'Telat' 
-          ? "bg-sky-500 text-white border-sky-500 shadow-md shadow-sky-500/20 ring-2 ring-sky-500/10" 
-          : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+        const btnHadir = statusAktif === 'Hadir' ? "bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-500/10" : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+        const btnAlpa = statusAktif === 'Alpa' ? "bg-red-500 text-white border-red-500 shadow-md shadow-red-500/20 ring-2 ring-red-500/10" : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+        const btnIzin = statusAktif === 'Izin' ? "bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/20 ring-2 ring-amber-500/10" : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+        const btnSakit = statusAktif === 'Sakit' ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20 ring-2 ring-orange-500/10" : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
+        const btnTelat = statusAktif === 'Telat' ? "bg-sky-500 text-white border-sky-500 shadow-md shadow-sky-500/20 ring-2 ring-sky-500/10" : "bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-slate-100 hover:text-slate-600";
 
         const card = document.createElement('div');
         card.className = "bg-white p-4 rounded-3xl border-2 border-slate-800 shadow-[0_4px_16px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(15,23,42,0.12)] hover:-translate-y-[2px] transition-all duration-300 flex flex-col gap-3.5";
         
         card.innerHTML = `
-          <!-- Baris 1: Informasi Dasar & Badge Status Aktif -->
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-xs font-extrabold text-slate-300 w-4">${nNo}</span>
@@ -654,13 +542,11 @@
                 <p class="text-[11px] text-slate-400 font-semibold tracking-wider mt-0.5">NISN: ${siswa.nisn}</p>
               </div>
             </div>
-            
             <span class="text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider ${getStatusBadgeClass(statusAktif)}">
               ${statusAktif}
             </span>
           </div>
 
-          <!-- Baris 2: Opsi Kehadiran Tombol Besar -->
           <div class="grid grid-cols-5 gap-2">
             <button onclick="setStatusHadir('${siswa.nisn}', 'Hadir')" class="${btnClassBase} ${btnHadir}" title="Hadir">
               <span class="text-sm font-extrabold leading-none">H</span>
@@ -684,10 +570,8 @@
             </button>
           </div>
         `;
-        
         container.appendChild(card);
       });
-
       lucide.createIcons();
     }
 
@@ -711,9 +595,7 @@
       
       siswaList.forEach(siswa => {
         const stat = dataKehadiranSiswa[siswa.nisn] || 'Hadir';
-        if (stats[stat] !== undefined) {
-          stats[stat]++;
-        }
+        if (stats[stat] !== undefined) stats[stat]++;
       });
 
       document.getElementById('statHadir').textContent = stats.Hadir;
@@ -723,14 +605,10 @@
       document.getElementById('statTelat').textContent = stats.Telat;
     }
 
-    // ==========================================
-    // PERBAIKAN FITUR SHARE WHATSAPP (NISN DIHAPUS)
-    // ==========================================
     function susunPesanRekapan() {
       const tgl = document.getElementById('inputTanggal').value;
       const mapel = document.getElementById('selectMapel').value;
       const formattedDate = formatTanggalIndonesia(tgl);
-
       const siswaList = getSiswaByKelas(kelasAktif);
       let stats = { Hadir: 0, Alpa: 0, Izin: 0, Sakit: 0, Telat: 0 };
       
@@ -738,33 +616,20 @@
       siswaList.forEach((siswa, index) => {
         const status = dataKehadiranSiswa[siswa.nisn] || 'Hadir';
         stats[status]++;
-        
         let lambang = "✅";
         if (status === "Alpa") lambang = "❌";
         if (status === "Izin") lambang = "🟡";
         if (status === "Sakit") lambang = "🧡";
         if (status === "Telat") lambang = "🔵";
 
-        // NISN DIHAPUS DARI TEKS DI SINI
         teksDaftar += `${index + 1}. ${siswa.nama} ➔ *${status.toUpperCase()}* ${lambang}\n`;
       });
 
-      let templatePesan = `*🔴 LAPORAN DAFTAR HADIR SISWA*\n`;
-      templatePesan += `-------------------------------------------\n`;
-      templatePesan += `📅 *Hari/Tgl* : ${formattedDate}\n`;
-      templatePesan += `🏫 *Kelas* : ${kelasAktif}\n`;
-      templatePesan += `📚 *Mapel* : ${mapel}\n`;
-      templatePesan += `-------------------------------------------\n\n`;
+      let templatePesan = `*🔴 LAPORAN DAFTAR HADIR SISWA*\n-------------------------------------------\n`;
+      templatePesan += `📅 *Hari/Tgl* : ${formattedDate}\n🏫 *Kelas* : ${kelasAktif}\n📚 *Mapel* : ${mapel}\n-------------------------------------------\n\n`;
       templatePesan += teksDaftar;
-      templatePesan += `\n-------------------------------------------\n`;
-      templatePesan += `*📊 RINGKASAN ABSENSI:*\n`;
-      templatePesan += `🟢 Hadir : ${stats.Hadir} siswa\n`;
-      templatePesan += `🔴 Alpa : ${stats.Alpa} siswa\n`;
-      templatePesan += `🟡 Izin : ${stats.Izin} siswa\n`;
-      templatePesan += `🧡 Sakit : ${stats.Sakit} siswa\n`;
-      templatePesan += `🔵 Telat : ${stats.Telat} siswa\n`;
-      templatePesan += `👥 *Total Siswa* : ${siswaList.length} siswa\n`;
-      templatePesan += `-------------------------------------------`;
+      templatePesan += `\n-------------------------------------------\n*📊 RINGKASAN ABSENSI:*\n`;
+      templatePesan += `🟢 Hadir : ${stats.Hadir} siswa\n🔴 Alpa : ${stats.Alpa} siswa\n🟡 Izin : ${stats.Izin} siswa\n🧡 Sakit : ${stats.Sakit} siswa\n🔵 Telat : ${stats.Telat} siswa\n👥 *Total Siswa* : ${siswaList.length} siswa\n-------------------------------------------`;
 
       return templatePesan;
     }
@@ -773,7 +638,6 @@
       const text = susunPesanRekapan();
       const encodedText = encodeURIComponent(text);
       const urlWa = `https://api.whatsapp.com/send?text=${encodedText}`;
-      
       window.open(urlWa, '_blank');
     }
 
@@ -788,14 +652,11 @@
       const gasUrl = CONFIG_WEB_APP_URL.trim();
       const sheetLink = CONFIG_SPREADSHEET_URL.trim();
       
-      if (!gasUrl || gasUrl.includes("...") || gasUrl === "" || gasUrl.startsWith("https://script.google.com/macros/s/...")) {
-        tampilkanToast("Silakan atur & isi 'CONFIG_WEB_APP_URL' di bagian atas kode program!");
-        return;
+      if (!gasUrl || gasUrl.includes("...") || gasUrl === "") {
+        tampilkanToast("Silakan isi 'CONFIG_WEB_APP_URL' dengan benar!"); return;
       }
-
-      if (!sheetLink || sheetLink.includes("...") || sheetLink === "" || sheetLink.startsWith("https://docs.google.com/spreadsheets/d/...")) {
-        tampilkanToast("Silakan atur & isi 'CONFIG_SPREADSHEET_URL' di bagian atas kode program!");
-        return;
+      if (!sheetLink || sheetLink.includes("...") || sheetLink === "") {
+        tampilkanToast("Silakan isi 'CONFIG_SPREADSHEET_URL' dengan benar!"); return;
       }
 
       const tgl = document.getElementById('inputTanggal').value;
@@ -803,17 +664,14 @@
       const siswaList = getSiswaByKelas(kelasAktif);
 
       if (siswaList.length === 0) {
-        tampilkanToast("Tidak ada data siswa untuk disimpan!");
-        return;
+        tampilkanToast("Tidak ada data siswa untuk disimpan!"); return;
       }
-
-      const spreadsheetId = extractSpreadsheetId(sheetLink);
 
       const payload = {
         date: tgl,
         subject: mapel,
         class: kelasAktif,
-        spreadsheetId: spreadsheetId,
+        spreadsheetId: extractSpreadsheetId(sheetLink),
         attendance: siswaList.map(siswa => ({
           nisn: siswa.nisn,
           name: siswa.nama,
@@ -830,15 +688,11 @@
         await fetch(gasUrl, {
           method: 'POST',
           mode: 'no-cors', 
-          headers: {
-            'Content-Type': 'text/plain',
-          },
+          headers: { 'Content-Type': 'text/plain' },
           body: JSON.stringify(payload)
         });
-
-        tampilkanToast(`Mengirim ke Spreadsheet... Cek sheet "${kelasAktif}" Anda.`);
+        tampilkanToast(`Mengirim ke Spreadsheet... Cek sheet "${kelasAktif}".`);
       } catch (error) {
-        console.error("Terjadi galat:", error);
         tampilkanToast("Gagal mengirim data. Periksa koneksi internet.");
       } finally {
         btn.disabled = false;
@@ -848,18 +702,14 @@
 
     function tampilkanToast(pesan) {
       const toast = document.getElementById('toastNotification');
-      const toastMsg = document.getElementById('toastMessage');
-      
-      toastMsg.textContent = pesan;
+      document.getElementById('toastMessage').textContent = pesan;
       toast.classList.remove('opacity-0', 'pointer-events-none');
       toast.classList.add('opacity-100');
-      
       setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0', 'pointer-events-none');
       }, 3500);
     }
   </script>
-
 </body>
 </html>
